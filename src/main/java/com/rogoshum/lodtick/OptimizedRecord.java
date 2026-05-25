@@ -3,8 +3,8 @@ package com.rogoshum.lodtick;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 public class OptimizedRecord {
     private static final double STANDARD_TICK_MS = 50.0;
@@ -23,8 +23,8 @@ public class OptimizedRecord {
     private long aiNano = 0;
 
     @SubscribeEvent
-    public void onServerTick(TickEvent.ServerTickEvent event) {
-        if (!isRecording || event.phase != TickEvent.Phase.END) return;
+    public void onServerTick(ServerTickEvent.Post event) {
+        if (!isRecording) return;
 
         if (--recordTicksLeft <= 0) {
             stopRecord();

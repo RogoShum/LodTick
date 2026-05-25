@@ -3,8 +3,6 @@
   "package": "com.rogoshum.lodtick.mixin",
   "mixins": [
     "MinecraftServerMixin",
-    "MixinCAMiscCuriosHandler",
-    "MixinConnection",
     "MixinLiving"
   ],
   "minVersion": "0.8",
